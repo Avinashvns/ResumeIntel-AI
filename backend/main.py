@@ -13,6 +13,9 @@ from app.api.routes.agent import router as agent_router
 from app.api.routes.analyze import (
     router as analyze_router,
 )
+from app.config.exceptions import (
+    unhandled_exception_handler,
+)
 
 
 settings = get_settings()
@@ -53,4 +56,8 @@ app.include_router(
 app.include_router(
     analyze_router,
     prefix="/api/v1",
+)
+app.add_exception_handler(
+    Exception,
+    unhandled_exception_handler,
 )
