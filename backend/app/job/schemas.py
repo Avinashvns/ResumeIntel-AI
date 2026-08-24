@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field , field_validator
 
 
 class JobRequirements(BaseModel):
@@ -48,6 +48,26 @@ class AnalyzeRequest(BaseModel):
         description="Job description to analyze against the resume.",
     )
 
+    @field_validator(
+        "stored_filename",
+        "job_description",
+    )
+    @classmethod
+    def validate_not_blank(
+        cls,
+        value: str,
+    ) -> str:
+        """
+        Reject whitespace-only input.
+        """
+
+        value = value.strip()
+
+        if not value:
+            raise ValueError("Field cannot be empty or whitespace.")
+
+        return value
+
 
 class ResumeProfileResponse(BaseModel):
     """
@@ -62,6 +82,7 @@ class ResumeProfileResponse(BaseModel):
         default_factory=list,
     )
 
+
 class AnalysisActivity(BaseModel):
     """
     Represents one stage of the resume analysis pipeline.
@@ -69,6 +90,7 @@ class AnalysisActivity(BaseModel):
 
     stage: str
     status: str
+
 
 class AnalyzeResponse(BaseModel):
     """
