@@ -2,9 +2,9 @@
 
 ### MCP-Enabled Agentic RAG Resume Intelligence System
 
-ResumeIntel AI is a full-stack GenAI application that analyzes a candidate's resume against a given job description using **Retrieval-Augmented Generation (RAG)**, a **LangGraph-based Agent**, and **MCP-based tool integration**.
+ResumeIntel AI is a full-stack GenAI application that analyzes a candidate's resume against a given job description using **Retrieval-Augmented Generation (RAG)**, **LangGraph-based agentic workflows**, and **MCP-based tool integration**.
 
-The system retrieves relevant information from the candidate's resume, analyzes job requirements, identifies skill gaps, and generates actionable recommendations.
+The system processes resume PDFs, extracts structured candidate information, analyzes job requirements, performs semantic skill and experience matching, calculates a resume-job match score, and generates actionable recommendations.
 
 ---
 
@@ -14,156 +14,152 @@ Recruiters and candidates often need to manually compare resumes with job descri
 
 Traditional keyword-based matching can miss:
 
-* Semantic similarity between skills
-* Relevant project experience
-* Transferable experience
-* Missing or weak skills
-* Context behind a candidate's experience
+- Semantic similarity between skills
+- Relevant project experience
+- Transferable experience
+- Missing or weak skills
+- Context behind candidate experience
 
-ResumeIntel AI aims to provide a more intelligent, context-aware analysis using modern GenAI techniques.
+ResumeIntel AI addresses this problem using modern **LLM, RAG, Agentic AI, and MCP-based architectures**.
 
 ---
 
 ## 💡 Solution
 
-The system follows an Agentic RAG architecture:
+ResumeIntel AI follows an Agentic RAG architecture:
 
 ```text
-                    User
-                      │
-                      ▼
-                 Next.js UI
-                      │
-                      ▼
-                 FastAPI API
-                      │
-                      ▼
-              LangGraph Agent
-                 │         │
-                 ▼         ▼
-              RAG Tool   MCP Tools
-                 │         │
-                 ▼         ▼
-               FAISS   MCP Server
-                 │         │
-                 └────┬────┘
-                      ▼
-                  LLM Layer
-                      │
-                      ▼
-               Job Analysis
-                      │
-                      ▼
-                Final Result
-```
+                         User
+                           │
+                           ▼
+                     Next.js UI
+                           │
+                           ▼
+                     FastAPI API
+                           │
+                           ▼
+                  Agentic Analysis
+                     │         │
+                     ▼         ▼
+                   RAG       MCP Tools
+                     │         │
+                     ▼         ▼
+                  FAISS     MCP Layer
+                     │         │
+                     └────┬────┘
+                          │
+                          ▼
+                     LLM Layer
+                          │
+                          ▼
+                   Job Analysis
+                          │
+                          ▼
+                    Final Result
 
----
+The system combines deterministic matching logic with LLM-powered analysis to produce structured and explainable resume-job insights.
 
-## 🚀 Core Features
+🚀 Core Features
+Resume Intelligence
+PDF resume upload
+Resume file validation
+PDF text extraction
+Resume profile extraction
+Skill normalization
+Experience extraction
+Structured resume representation
+RAG Pipeline
+Hugging Face sentence-transformer embeddings
+FAISS vector store
+Semantic retrieval
+Top-K retrieval
+Resume context retrieval
+Grounded LLM processing
+Agentic AI
+Agent-based analysis workflow
+Retrieval workflow
+Reasoning workflow
+Context-aware processing
+Multi-stage analysis
+Agent activity tracking
+MCP Integration
 
-### Resume Intelligence
+ResumeIntel AI includes MCP-based tool integration for standardized tool communication between the AI workflow and external capabilities.
 
-* PDF resume upload
-* Text extraction
-* Document cleaning
-* Intelligent chunking
-* Metadata extraction
+The MCP layer is designed around tools such as:
 
-### RAG Pipeline
+MCP Server
+│
+├── Resume Search
+│
+├── Job Requirement Retrieval
+│
+└── Analysis Operations
 
-* Hugging Face embeddings
-* FAISS vector database
-* Semantic search
-* Top-K retrieval
-* Context-aware generation
-* Grounded responses
+MCP provides a standardized interface for integrating tools with AI agents.
 
-### Agentic AI
+Job Intelligence
 
-* LangGraph-based agent
-* Query analysis
-* Retrieval decisions
-* Context quality evaluation
-* Query rewriting
-* Multi-step reasoning workflow
+The system generates:
 
-### MCP Integration
-
-The agent will interact with MCP tools such as:
-
-* `search_resume()`
-* `get_job_requirements()`
-* `save_analysis()`
-
-MCP provides a standardized interface between the agent and external tools.
-
-### Job Intelligence
-
-The system will generate:
-
-* Overall match score
-* Matched skills
-* Missing skills
-* Relevant experience
-* Job requirement analysis
-* Resume improvement recommendations
-
-### Full-Stack Application
-
-* Next.js frontend
-* FastAPI backend
-* REST API
-* Responsive UI
-* Production deployment
-
----
-
-## 🏗️ Technology Stack
-
-### Frontend
-
-* Next.js
-* React
-* TypeScript
-* Tailwind CSS
-
-### Backend
-
-* Python
-* FastAPI
-* Pydantic
-
-### GenAI
-
-* LangChain
-* LangGraph
-* Ollama
-* Qwen3
-
-### RAG
-
-* Hugging Face Sentence Transformers
-* FAISS
-* PyMuPDF
-
-### Agent Tooling
-
-* MCP
-
-### Development
-
-* Git
-* Pytest
-* Conda
-
----
-
-## 📂 Project Structure
-
-```text
+Overall match score
+Skill match score
+Experience match score
+Matched skills
+Missing skills
+Matched experience
+Unmatched experience
+Job requirements
+Resume profile
+Personalized recommendations
+Analysis activity
+Full-Stack Application
+Next.js frontend
+React
+TypeScript
+Tailwind CSS
+FastAPI backend
+REST API
+Responsive analysis dashboard
+Loading states
+Error states
+API validation
+🏗️ Technology Stack
+Frontend
+Next.js
+React
+TypeScript
+Tailwind CSS
+Backend
+Python
+FastAPI
+Pydantic
+Uvicorn
+GenAI / LLM
+LangChain
+LangGraph
+Ollama
+Qwen3 4B
+RAG
+Hugging Face Sentence Transformers
+FAISS
+PyMuPDF
+Semantic Retrieval
+Agent Tooling
+MCP
+Testing
+Pytest
+Development & Infrastructure
+Git
+GitHub
+Conda
+Docker
+Docker Desktop
+📂 Project Structure
 ResumeIntel-AI/
 │
 ├── backend/
+│   │
 │   ├── app/
 │   │   ├── api/
 │   │   ├── config/
@@ -172,378 +168,591 @@ ResumeIntel-AI/
 │   │   ├── rag/
 │   │   ├── agent/
 │   │   ├── mcp/
-│   │   └── llm/
+│   │   ├── llm/
+│   │   └── job/
 │   │
 │   ├── tests/
+│   │
 │   ├── main.py
 │   ├── requirements.txt
-│   └── .env.example
+│   ├── Dockerfile
+│   ├── .dockerignore
+│   ├── .env.example
+│   └── .gitignore
 │
 ├── frontend/
+│   ├── app/
+│   ├── components/
+│   ├── public/
+│   └── package.json
 │
 ├── data/
 │   ├── resumes/
-│   └── jobs/
+│   └── vector_store/
 │
 ├── docs/
 │
 ├── .gitignore
 └── README.md
-```
-
----
-
-## 🔄 RAG Pipeline
-
-The planned RAG pipeline is:
-
-```text
+🔄 Resume Intelligence Pipeline
 Resume PDF
-    ↓
+    │
+    ▼
+Resume Upload
+    │
+    ▼
 PDF Text Extraction
-    ↓
-Text Cleaning
-    ↓
-Document Chunking
-    ↓
-Hugging Face Embeddings
-    ↓
+    │
+    ▼
+Resume Profile Extraction
+    │
+    ▼
+Skill Normalization
+    │
+    ▼
+Resume Experience Extraction
+    │
+    ▼
+Embedding Generation
+    │
+    ▼
 FAISS Vector Store
-    ↓
+    │
+    ▼
 Semantic Retrieval
-    ↓
+    │
+    ▼
 Relevant Resume Context
-    ↓
-LLM
-    ↓
-Grounded Response
-```
+    │
+    ▼
+Job Description Parsing
+    │
+    ▼
+Skill Matching
+    │
+    ▼
+Experience Matching
+    │
+    ▼
+Match Score Calculation
+    │
+    ▼
+Recommendation Generation
+    │
+    ▼
+Final Analysis
+🤖 Agentic Workflow
 
----
+The analysis workflow coordinates multiple stages of resume and job analysis.
 
-## 🤖 Agent Workflow
-
-The LangGraph agent will orchestrate the reasoning workflow:
-
-```text
 START
-  ↓
-Analyze Query
-  ↓
-Retrieve Relevant Context
-  ↓
-Evaluate Context
-  ↓
- ┌───────────────┐
- │ Relevant?     │
- └──────┬────────┘
+  │
+  ▼
+Resume Profile Extraction
+  │
+  ▼
+Job Description Parsing
+  │
+  ▼
+Skill Matching
+  │
+  ▼
+Experience Matching
+  │
+  ▼
+Match Score Calculation
+  │
+  ▼
+Recommendation Generation
+  │
+  ▼
+FINAL RESULT
+
+The frontend exposes the execution stages through the Agent Activity section.
+
+Example stages:
+
+✓ Resume Profile Extraction
+✓ Job Description Parsing
+✓ Skill Matching
+✓ Experience Matching
+✓ Match Score Calculation
+✓ Recommendation Generation
+🔌 MCP Architecture
+
+ResumeIntel AI uses the Model Context Protocol (MCP) for standardized AI tool integration.
+
+The MCP architecture provides a consistent interface between the agentic workflow and tools.
+
+Conceptually:
+
+                    AI Agent
+                       │
+                       ▼
+                  MCP Interface
+                       │
+             ┌─────────┼─────────┐
+             ▼         ▼         ▼
+        Resume Tool  Job Tool  Analysis Tool
+
+This architecture allows additional tools to be integrated without tightly coupling the agent to individual implementations.
+
+📊 Analysis Output
+
+ResumeIntel AI produces a structured analysis containing:
+
+Overall Match Score
         │
-    ┌───┴───┐
-    │       │
-   YES      NO
-    │       │
-    ▼       ▼
- Generate  Rewrite Query
-    │       │
-    │       ▼
-    │     Retrieve
-    │       │
-    └───┬───┘
-        ▼
-       END
-```
+        ├── Skill Match Score
+        │
+        ├── Experience Match Score
+        │
+        ├── Matched Skills
+        │
+        ├── Missing Skills
+        │
+        ├── Matched Experience
+        │
+        ├── Unmatched Experience
+        │
+        ├── Recommendations
+        │
+        └── Agent Activity
+💻 Local Development
+Requirements
 
----
+Recommended environment:
 
-## 🔌 MCP Architecture
+Python 3.12+
+Node.js
+Conda
+Git
+Ollama
+Qwen3 4B
+Docker Desktop
 
-The system will use MCP for standardized tool integration.
+An NVIDIA GPU is recommended for local LLM inference, although the exact performance depends on the available hardware.
 
-Planned tools:
+ResumeIntel AI currently uses:
 
-```text
-MCP Server
-│
-├── search_resume()
-│
-├── get_job_requirements()
-│
-└── save_analysis()
-```
+Ollama
+   ↓
+Qwen3 4B
 
-The LangGraph agent will decide when these tools are required during the workflow.
+for local LLM inference.
 
----
+⚙️ Backend Setup
 
-## 💻 Local Development
+Navigate to the backend:
 
-### Requirements
-
-* Python 3.12+
-* Node.js
-* Conda
-* Git
-* Ollama
-* NVIDIA GPU recommended for local LLM inference
-
-The project is designed to run on consumer hardware and will initially use a lightweight local LLM such as **Qwen3 4B** through Ollama.
-
----
-
-## ⚙️ Backend Setup
-
-```bash
 cd backend
+
+Create the Conda environment:
 
 conda create -n resumeintel python=3.12 -y
 
+Activate it:
+
 conda activate resumeintel
 
+Install dependencies:
+
 pip install -r requirements.txt
-```
+🧠 Ollama Setup
 
-Run the backend:
+Install Ollama and make sure it is running.
 
-```bash
+Pull the Qwen3 4B model:
+
+ollama pull qwen3:4b
+
+Verify:
+
+ollama list
+
+The model should appear in the installed model list.
+
+🔐 Environment Configuration
+
+Create a local .env file inside backend/.
+
+Use .env.example as the template.
+
+Example configuration:
+
+APP_NAME=ResumeIntel AI
+APP_VERSION=0.1.0
+ENVIRONMENT=development
+
+OLLAMA_BASE_URL=http://localhost:11434
+LLM_MODEL=qwen3:4b
+
+EMBEDDING_MODEL=sentence-transformers/all-MiniLM-L6-v2
+
+FAISS_INDEX_PATH=../data/vector_store
+
+The real .env file is intentionally excluded from Git.
+
+Never commit secrets or local environment configuration to GitHub.
+
+🚀 Run Backend
+
+From the backend directory:
+
 uvicorn main:app --reload
-```
 
-API:
+Backend:
 
-```text
 http://127.0.0.1:8000
-```
 
 Swagger documentation:
 
-```text
 http://127.0.0.1:8000/docs
-```
 
-Health check:
+Health endpoint:
 
-```text
-GET /health
-```
+http://127.0.0.1:8000/api/v1/health
 
-Expected response:
+Example health response:
 
-```json
 {
   "status": "healthy",
-  "service": "resumeintel-ai",
-  "version": "0.1.0"
+  "service": "ResumeIntel AI",
+  "version": "0.1.0",
+  "environment": "development"
 }
-```
+🖥️ Frontend Setup
 
----
+Open a second terminal.
 
-## 🖥️ Frontend Setup
+Navigate to the frontend:
 
-Frontend development will use Next.js.
-
-```bash
 cd frontend
+
+Install dependencies:
 
 npm install
 
+Run the development server:
+
 npm run dev
-```
 
-The frontend will communicate with the FastAPI backend through REST APIs.
+Frontend:
 
----
+http://localhost:3000
 
-## 🧪 Testing
+The Next.js frontend communicates with the FastAPI backend through REST APIs.
 
-The project will include tests for:
+🔬 Using ResumeIntel AI
 
-* Document ingestion
-* Chunking
-* Embeddings
-* Vector retrieval
-* RAG pipeline
-* Agent workflow
-* MCP tools
-* API endpoints
+The typical workflow is:
 
-Testing framework:
+1. Start Ollama
+       ↓
+2. Start FastAPI backend
+       ↓
+3. Start Next.js frontend
+       ↓
+4. Open the frontend
+       ↓
+5. Upload a resume PDF
+       ↓
+6. Enter a job description
+       ↓
+7. Start analysis
+       ↓
+8. View resume-job match results
 
-```text
-Pytest
-```
+The dashboard displays:
 
----
+Overall match
+Skill match
+Experience match
+Matched skills
+Missing skills
+Experience analysis
+Recommendations
+Agent activity
+Resume profile
+Job requirements
+🧪 Testing
 
-## 🌐 Deployment
+ResumeIntel AI uses Pytest for automated backend testing.
 
-The final application will be deployed as a production web application.
+The test suite covers:
 
-Planned architecture:
+Resume upload API
+PDF extraction
+Resume profile extraction
+Job description parsing
+Skill matching
+Experience matching
+Match score calculation
+Recommendation generation
+Analysis API
+Input validation
+Error handling
+Application logging
+Configuration
 
-```text
-                Internet
-                   │
-                   ▼
-              Next.js App
-                   │
-                   ▼
-              FastAPI API
-                   │
-                   ▼
-            LangGraph Agent
-              │         │
-              ▼         ▼
-             RAG       MCP
-              │         │
-              ▼         ▼
-            FAISS   MCP Server
-              │         │
-              └────┬────┘
-                   ▼
-                  LLM
-```
+Run the complete test suite:
 
-The development environment will use **Ollama + Qwen3** for local inference. Production LLM inference may use a hosted model/API depending on deployment requirements and cost.
+python -m pytest -q
 
----
+Latest full backend test result:
 
-## 📈 Project Status
+80 passed
+1 warning
 
-### Phase 1 — Foundation
+The warning is related to the current langchain-community FAISS integration dependency.
 
-* [x] Project initialization
-* [x] Backend structure
-* [x] FastAPI foundation
-* [x] Health endpoint
+🛡️ Production Engineering
 
-### Phase 2 — Resume Ingestion
+The backend includes production-oriented engineering practices.
 
-* [ ] PDF upload
-* [ ] Text extraction
-* [ ] Text cleaning
-* [ ] Chunking
-* [ ] Metadata
+Input Validation
+Empty filename validation
+Empty job description validation
+File validation
+Request validation
+Pydantic schema validation
+Error Handling
 
-### Phase 3 — RAG
+The API handles expected application errors using appropriate HTTP responses.
 
-* [ ] Embeddings
-* [ ] FAISS
-* [ ] Retriever
-* [ ] LangChain RAG
-* [ ] Grounded generation
+Examples include:
 
-### Phase 4 — Agent
+400 Bad Request
+404 Not Found
+422 Unprocessable Content
+500 Internal Server Error
 
-* [ ] LangGraph state
-* [ ] Query analysis
-* [ ] Retrieval node
-* [ ] Context evaluation
-* [ ] Query rewriting
-* [ ] Final generation
+Unexpected application errors are handled through centralized error handling.
 
-### Phase 5 — MCP
+Logging
 
-* [ ] MCP server
-* [ ] Resume search tool
-* [ ] Job requirement tool
-* [ ] Analysis persistence tool
-* [ ] Agent + MCP integration
+Application logging is configured using Python's logging infrastructure.
 
-### Phase 6 — Job Intelligence
+The logging layer supports:
 
-* [ ] Job description parsing
-* [ ] Skill matching
-* [ ] Missing skill detection
-* [ ] Experience matching
-* [ ] Match score
-* [ ] Recommendations
+INFO logs
+ERROR logs
+Application diagnostics
+API execution visibility
+Configuration
 
-### Phase 7 — Full Stack
+Configuration is centralized through:
 
-* [ ] Next.js UI
-* [ ] Resume upload
-* [ ] Job description input
-* [ ] Analysis dashboard
-* [ ] Agent activity
-* [ ] Error/loading states
-* [ ] Responsive UI
+app/config/settings.py
 
-### Phase 8 — Production
+The application uses Pydantic Settings with environment-variable support.
 
-* [ ] Automated tests
-* [ ] Input validation
-* [ ] Production error handling
-* [ ] Logging
-* [ ] Production configuration
-* [ ] Backend deployment
-* [ ] Frontend deployment
-* [ ] Live demo
+Docker
 
----
+The backend includes:
 
-## 🎯 Learning & Engineering Goals
+backend/Dockerfile
+backend/.dockerignore
 
-This project is designed to demonstrate practical knowledge of:
+The Docker image has been successfully built and the FastAPI backend has been tested inside a container.
 
-```text
-RAG
-↓
-Embeddings
-↓
-Vector Databases
-↓
-Semantic Retrieval
-↓
-LangChain
-↓
-LangGraph
-↓
-Agentic Workflows
-↓
-MCP
-↓
-Tool Calling
-↓
-LLM Integration
-↓
+🐳 Docker
+
+Build the backend image:
+
+cd backend
+
+docker build -t resumeintel-backend .
+
+Run the container:
+
+docker run --rm -p 8000:8000 --env-file .env resumeintel-backend
+
+Then verify:
+
+http://127.0.0.1:8000/api/v1/health
+
+Docker is currently used as a deployment-ready backend configuration rather than as the primary local development workflow.
+
+🌐 Deployment Status
+
+ResumeIntel AI currently follows a local-first architecture for LLM inference.
+
+Next.js Frontend
+       │
+       ▼
+FastAPI Backend
+       │
+       ▼
+LangChain / Agent Workflow
+       │
+       ├──────────────┐
+       ▼              ▼
+      RAG            MCP
+       │              │
+       ▼              ▼
+     FAISS        MCP Tools
+       │              │
+       └───────┬──────┘
+               ▼
+             Ollama
+               │
+               ▼
+            Qwen3 4B
+
+The backend has been Dockerized and locally tested.
+
+A Cloudflare Quick Tunnel can also be used temporarily to expose the local backend for development or demonstration purposes.
+
+Permanent cloud deployment is intentionally not part of the current local-first setup, because the application currently relies on local Ollama inference.
+
+📈 Project Status
+Phase 1 — Foundation
+ Project initialization
+ Backend structure
+ FastAPI foundation
+ Health endpoint
+ Configuration management
+Phase 2 — Resume Intelligence
+ PDF resume upload
+ File validation
+ PDF text extraction
+ Resume profile extraction
+ Skill normalization
+ Experience extraction
+Phase 3 — RAG & Retrieval
+ Embedding generation
+ Hugging Face embeddings
+ FAISS vector store
+ Semantic retrieval
+ Resume context retrieval
+ RAG integration
+Phase 4 — Agentic AI
+ Agent workflow
+ Retrieval workflow
+ Reasoning workflow
+ Context processing
+ Multi-stage analysis
+Phase 5 — MCP
+ MCP integration
+ MCP tool integration
+ Agent + MCP communication
+Phase 6 — Job Intelligence
+ Job description parsing
+ Skill matching
+ Missing skill detection
+ Experience matching
+ Match score calculation
+ Recommendation generation
+Phase 7 — Full Stack
+ Next.js frontend
+ Resume upload UI
+ Job description input
+ Analysis dashboard
+ Match score visualization
+ Agent activity display
+ Loading states
+ Error states
+ Responsive UI
+Phase 8 — Production Engineering
+ Automated tests
+ Input validation
+ Error handling
+ Application logging
+ Production configuration
+ Docker backend configuration
+ Backend container build
+ Backend container runtime test
+ Permanent cloud backend deployment
+ Permanent frontend deployment
+ Permanent live demo
+📊 Engineering Highlights
+
+ResumeIntel AI demonstrates practical implementation of:
+
+Python
+   ↓
 FastAPI
-↓
+   ↓
+LangChain
+   ↓
+LangGraph
+   ↓
+RAG
+   ↓
+Embeddings
+   ↓
+FAISS
+   ↓
+Semantic Retrieval
+   ↓
+Agentic Workflows
+   ↓
+MCP
+   ↓
+Tool Integration
+   ↓
+Ollama
+   ↓
+Qwen3
+   ↓
 Next.js
-↓
-Testing
-↓
-Deployment
-```
+   ↓
+REST APIs
+   ↓
+Automated Testing
+   ↓
+Docker
+🎯 Learning & Engineering Goals
 
----
+This project was built to demonstrate practical experience in:
 
-## 🔮 Future Improvements
+Large Language Models
+Generative AI
+Retrieval-Augmented Generation
+Embeddings
+Vector databases
+Semantic search
+Agentic AI
+LangChain
+LangGraph
+MCP
+Tool integration
+Local LLM inference
+FastAPI
+Next.js
+API design
+Automated testing
+Error handling
+Logging
+Configuration management
+Docker
+🔮 Future Improvements
 
-Possible future extensions:
+Potential future extensions include:
 
-* Advanced reranking
-* Hybrid search
-* Better evaluation metrics
-* Authentication
-* Persistent database
-* Resume version comparison
-* Multiple job comparison
-* Observability
-* Feedback-based retrieval improvement
+Advanced reranking
+Hybrid search
+Retrieval evaluation
+RAG evaluation metrics
+Authentication
+Persistent database
+Resume version comparison
+Multiple job comparison
+Advanced observability
+Feedback-based retrieval improvement
+Permanent cloud deployment
+Production-scale LLM infrastructure
 
-These features are intentionally outside the initial project scope.
+These features are intentionally outside the current project scope.
 
----
+👨‍💻 Author
+Avinash Singh
 
-## 👨‍💻 Author
+ResumeIntel AI was built as a practical GenAI / LLM Engineering project focused on:
 
-**Avinash Singh**
+RAG • Agentic AI • MCP • LLM Engineering • FastAPI • Next.js • Production Engineering
 
-Built as a practical GenAI / LLM Engineering project focused on **RAG, Agentic AI, MCP, and production deployment**.
-
----
-
-## 📄 License
+📄 License
 
 This project is intended for educational and portfolio purposes.
