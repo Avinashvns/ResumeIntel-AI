@@ -8,6 +8,10 @@ class Settings(BaseSettings):
     app_version: str = "0.1.0"
     environment: str = "development"
 
+    debug: bool = False
+    api_prefix: str = "/api/v1"
+    max_resume_size_mb: int = 5
+
     ollama_base_url: str = "http://localhost:11434"
     llm_model: str = "qwen3:4b"
 
