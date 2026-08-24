@@ -16,6 +16,9 @@ from app.api.routes.analyze import (
 from app.config.exceptions import (
     unhandled_exception_handler,
 )
+from app.config.logging import (
+    configure_logging,
+)
 
 
 settings = get_settings()
@@ -25,6 +28,8 @@ app = FastAPI(
     version=settings.app_version,
     description="MCP-Enabled Agentic RAG Resume Intelligence System",
 )
+
+configure_logging()
 
 app.add_middleware(
     CORSMiddleware,
