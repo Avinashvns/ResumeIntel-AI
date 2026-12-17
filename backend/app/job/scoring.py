@@ -35,6 +35,12 @@ def calculate_match_score(
     Weights:
     - Skills: 70%
     - Experience: 30%
+
+    Only categories the job actually asks for are
+    weighted. If a job lists no experience
+    requirements, skills carry the full weight
+    (and vice versa), so a missing category never
+    lowers the overall score.
     """
 
     if total_job_skills < 0:
@@ -85,10 +91,25 @@ def calculate_match_score(
             / total_job_experience
         ) * 100
 
-    overall_score = (
-        skill_score * 0.70
-        + experience_score * 0.30
+    skill_weight = (
+        0.70 if total_job_skills else 0.0
     )
+
+    experience_weight = (
+        0.30 if total_job_experience else 0.0
+    )
+
+    total_weight = (
+        skill_weight + experience_weight
+    )
+
+    if total_weight == 0:
+        overall_score = 0.0
+    else:
+        overall_score = (
+            skill_score * skill_weight
+            + experience_score * experience_weight
+        ) / total_weight
 
     return MatchScoreResult(
         skill_score=round(

@@ -72,7 +72,49 @@ def test_zero_experience_requirements() -> None:
 
     assert result.experience_score == 0.0
 
-    assert result.overall_score == 35.0
+    # Skills carry the full weight when the job
+    # lists no experience requirements.
+    assert result.overall_score == 50.0
+
+
+def test_all_skills_match_without_experience_requirements() -> None:
+
+    result = calculate_match_score(
+        total_job_skills=4,
+        matched_skills=4,
+        total_job_experience=0,
+        matched_experience=0,
+    )
+
+    assert result.overall_score == 100.0
+
+
+def test_zero_skill_requirements() -> None:
+
+    result = calculate_match_score(
+        total_job_skills=0,
+        matched_skills=0,
+        total_job_experience=2,
+        matched_experience=1,
+    )
+
+    assert result.skill_score == 0.0
+
+    assert result.experience_score == 50.0
+
+    assert result.overall_score == 50.0
+
+
+def test_no_job_requirements() -> None:
+
+    result = calculate_match_score(
+        total_job_skills=0,
+        matched_skills=0,
+        total_job_experience=0,
+        matched_experience=0,
+    )
+
+    assert result.overall_score == 0.0
 
 
 def test_invalid_skill_match() -> None:
